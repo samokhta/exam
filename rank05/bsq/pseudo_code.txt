@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct s_map{
+    int height, width;
+    char empty, obst, full;
+    char **map;
+} t_map;
+
+utils:
+int 	min3(int a, int b, int c)
+int		ft_strlen(char *str)
+int		ft_atoi(char *str)
+void	free_map(t_map	*map)
+void	print_map(t_map *map)
+
+parsing:
+t_map	*init_map(char *filename)
+int		validate_map(t_map *map)
+
+bsq:
+void	solve_bsq(t_map *map)
+
+other:
+void	process(char *filename)
+int		main(int ac, char **av)
+
+/******************************************************************************/
+
+init_map:
+-malloc un t_map
+-ouvre le fichier/stdin
+-check si le fichier est vide/si fopen a fail
+-check que la premiere ligne contient 4+ chars (genre 9.ox)
+-remplace le \n de la premiere ligne par \0
+-assigne full/obst/empty avec les infos de la premiere ligne
+-coupe la premiere ligne avec \0 de sorte a ce que juste la taille soit lisible
+-skip les espaces au debut si y'en a et check que le param de taille est bien un nombre
+-assigne la taille a map->height
+-malloc la map(x/y axis)
+
+validate_map:
+-check si la map est NULL
+-check si la hauteur ou la longueur est 0
+-check si 2 parametres sont identiques
+-check que la map contienne pas un char qui n'est pas empty ou obst
+
+solve_bsq:
+-malloc
+-algo pr trouver le bsq
+-placer le bsq dans la map
+
+process:
+init un t_map en appelant init_map()
+check si la map existe/est valide, si non free et return
+solve_bsq()
+print_map()
+free_map()
