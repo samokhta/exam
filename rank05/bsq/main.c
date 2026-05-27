@@ -8,15 +8,15 @@ typedef struct s_map
 	char **map;
 } t_map;
 
-int	ft_strlen(char *str)
+size_t	ft_strlen(char *str)
 {
-	int i = 0;
+	size_t i = 0;
 	while (str[i] && str)
 		i++;
 	return (i);
 }
 
-int	ft_atoi(char *str)
+int	ft_atoi(char *str) //skip les espaces et check que c bien un nombre, sinn retourne -1
 {
 
 }
@@ -28,7 +28,12 @@ void	free_map(t_map *map)
 
 void	print_map(t_map *map)
 {
-
+	int	y = 0;
+	while (y < map->height)
+	{
+		fprintf(stdout, "%s\n", map[y]);
+		y++;
+	}
 }
 
 void	solve_bsq(t_map *map)
@@ -39,9 +44,9 @@ void	solve_bsq(t_map *map)
 t_map	*init_map(char *filename)
 {
 	t_map	*map = malloc(sizeof(t_map));
-	if (!map)	return NULL;
-
-	FILE 	*file;
+	if (!map)
+		return NULL;
+	FILE	*file = NULL;
 	if (filename)
 		file = fopen(filename, "r");
 	else
@@ -53,18 +58,18 @@ t_map	*init_map(char *filename)
 	}
 
 	char	*fline = NULL;
-	size_t	fbuf_size = 0;
-	if (getline(&fline, &fbuf_size, file) < 0)
+	size_t	fbuf = 0;
+	size_t	flen = 0;
+	if (getline(&fline, &fbuf, file) < 0)
 	{
 		free(fline);
-		free(map);
 		if (filename)
 			fclose(file);
 		return NULL;
 	}
 
-	int	flen = ft_strlen(fline);
-	if (flen < 4 || fline[flen - 1] != '\n')
+	flen = ft_strlen(fline);
+	if (flen < 4)
 	{
 		free(fline);
 		free(map);
@@ -72,67 +77,59 @@ t_map	*init_map(char *filename)
 			fclose(file);
 		return NULL;
 	}
-	fline[flen] = '\0';
-	map->full = fline[flen- 1];
-	map->obst = fline[flen- 2];
+	
+	if (fline[flen - 1] == '\n')
+	{
+		fline[flen - 1] = '\0';
+		flen--;
+	}
+
+	map->full = fline[flen - 1];
+	map->obst = fline[flen - 2];
 	map->empty = fline[flen - 3];
 	fline[flen - 3] = '\0';
-	int	i = 0;
-	while (fline[i] == ' ')
-		i++;
-	while (fline[i])
-	{
-		if (fline[i] < '0' || fline[i] > '9')
-		{
-			free(fline);
-			free(map);
-			if (filename)
-				fclose(file);
-			return NULL;
-		}
-		i++;
-	}
 	map->height = ft_atoi(fline);
+	if (map->height == -1)
+	{
+		free(fline);
+		free(map);
+		if (filename)
+			fclose(file);
+		return NULL;
+	}
 	free(fline);
-	flen = ft_strlen(fline);
+
 	map->map = malloc(sizeof(char *) * map->height);
 	if (!map->map)
 	{
-		free(fline);
-		free(map);
+		free(map)
 		if (filename)
 			fclose(file);
 		return NULL;
 	}
-	for (size_t y = 0; y < map->height; y++)
+	for (int y = 0; y < map->height; y++)
 	{
 		char	*line = NULL;
-		size_t	buf_size = 0;
-		if (getline(&line, &buf_size, file) < 0)
+		size_t	buf = 0;
+		ssize_t	len = 0;
+
+		len = getline(&line, &buf, file);
+		if (len < 0)
 		{
-			free(fline);
+			free(line);
 			free_map(map);
 			if (filename)
 				fclose(file);
 			return NULL;
 		}
-		int	len = ft_strlen(line);
-		if (len > 0 && line[len - 1] == '\n')
-			line[len - 1] = '\0';
+		if (line[len - 1] == '\n')
+		{
+			line[len -1] = '\0';
+			len--;
+		}
 		if (y == 0)
 			map->width = len;
-		else
-		{
-			if (len != map->width)
-			{
-				free(fline);
-				free_map(map);
-				if (filename)
-					fclose(file);
-				return NULL;
-			}
-		}
-		map->map[y] = line;	
+		map->map[y] = line;
 	}
 	if (filename)
 		fclose(file);

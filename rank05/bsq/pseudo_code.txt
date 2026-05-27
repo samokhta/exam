@@ -42,6 +42,7 @@ init_map:
 validate_map:
 -check si la map est NULL
 -check si la hauteur ou la longueur est 0
+-check si les lignes font la mm taille que x
 -check si 2 parametres sont identiques
 -check que la map contienne pas un char qui n'est pas empty ou obst
 
