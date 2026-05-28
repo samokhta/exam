@@ -79,23 +79,23 @@ void solve_bsq(t_map *map){
     }
 
     int max_size = 0, best_y = 0, best_x = 0;
-     for (int y = 0; y < map->height; y++){
-         for (int x = 0; x < map->width; x++){
-            if(map->map[y][x] == map->obst){	//si tu tombes sur un obstacle tu peux pas faire de carre
-                qb[y][x] = 0;
-            } else if (y == 0 || x == 0){	//si c pas un obstacle mais que tu te trouves sur une bordure alors c tjrs 1
-                qb[y][x] = 1;
-            } else {
-                qb[y][x] = min3(qb[y -1][x], qb[y][x -1], qb[y-1][x-1]) + 1;	//la logique de la video, plus petit voisin + 1
-            }
+    for (int y = 0; y < map->height; y++){
+        for (int x = 0; x < map->width; x++){
+           if(map->map[y][x] == map->obst){	//si tu tombes sur un obstacle tu peux pas faire de carre
+               qb[y][x] = 0;
+           } else if (y == 0 || x == 0){	//si c pas un obstacle mais que tu te trouves sur une bordure alors c tjrs 1
+               qb[y][x] = 1;
+           } else {
+               qb[y][x] = min3(qb[y -1][x], qb[y][x -1], qb[y-1][x-1]) + 1;	//la logique de la video, plus petit voisin + 1
+           }
 
-            if(qb[y][x] > max_size){	//check si la position actuelle est plus grande que les precedentes
-                max_size = qb[y][x];
-                best_x = x;
-                best_y = y;
-            }
-         }
-     }
+           if(qb[y][x] > max_size){	//check si la position actuelle est plus grande que les precedentes
+               max_size = qb[y][x];
+               best_x = x;
+               best_y = y;
+           }
+        }
+    }
 
     int start_y = best_y - max_size +1;	//remplit le bsq
     int start_x = best_x - max_size +1;

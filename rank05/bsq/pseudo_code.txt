@@ -47,9 +47,15 @@ validate_map:
 -check que la map contienne pas un char qui n'est pas empty ou obst
 
 solve_bsq:
--malloc
--algo pr trouver le bsq
--placer le bsq dans la map
+-malloc la table dp
+-declare max_size, best_x, best_y
+-itere a travers la map
+-si c un obstacle tu set la coordonnee a 0
+-si c pas un obstacle mais que tu te trouves sur une bordure alors tu set a 1
+-sinn tu set la coordonnee a min3() + 1;
+-check si la coordonnee actuelle est plus grande que les precedentes
+
+
 
 process:
 init un t_map en appelant init_map()
